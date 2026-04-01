@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Meeting Intelligence Hub
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Meeting Intelligence Hub** is an AI-powered analytics platform designed to transform meeting transcripts and recordings into structured, actionable data. By leveraging advanced Large Language Models, the application automates the extraction of key takeaways, allowing teams to focus on productivity rather than manual documentation.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## The Problem
+Modern teams often lose critical information in the transition from live discussion to written record. Manually identifying specific action items, deadlines, and consensus points from long transcripts is time-consuming and frequently leads to missed responsibilities or "information silos" where decisions are forgotten.
 
-### `npm start`
+## The Solution
+This solution provides a comprehensive dashboard that acts as a "single source of truth" for all meeting intelligence. Key features include:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* **Targeted Action Items**: Automatically extracts specific tasks, identifies the person responsible, and flags deadlines to ensure accountability.
+* **Key Decisions**: Summarizes the final conclusions and "Decisions Made" during the session, saving users from re-reading long threads to find results.
+* **Intelligent Gap Detection**: Identifies "Gaps" such as unanswered questions or unresolved topics that require follow-up in future meetings.
+* **Sentiment Analysis**: Provides a visual breakdown of the meeting's emotional tone, tracking positive, neutral, and conflict-heavy segments.
+* **Cross-Meeting Chatbot**: A unified AI interface that can answer questions based on the context of all uploaded meetings simultaneously.
+* **Participation Metrics**: Analyzes speaker involvement to show who contributed most to the discussion.
+* **Meeting Health Score**: Generates a numerical score (e.g., 81/100) to give a quick "at-a-glance" evaluation of how productive and clear the meeting was.
+* **In-Meeting Chatbot**: Allows you to ask specific questions about the current transcript for instant retrieval of information.
+* **Automated Metadata**: Automatically tracks the meeting date, number of speakers, and total word count for organized record-keeping.
+* **Professional Export**: Features dedicated buttons to export the entire AI analysis as a CSV or PDF for easy sharing with stakeholders.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Tech Stack
+* **Frontend Framework**: React (Create React App)
+* **Routing**: React Router DOM
+* **Styling**: Tailwind CSS
+* **AI Engine**: Google Gemini API
+* **Icons**: Lucide React
+* **Build Tool**: Webpack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Setup Instructions
+To run this project locally, ensure you have **Node.js** installed, then follow these steps:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1.  **Clone the Repository**
+    ```bash
+    git clone [https://github.com/Aayshar/meeting-intelligence-hub.git](https://github.com/Aayshar/meeting-intelligence-hub.git)
+    cd meeting-intelligence-hub
+    ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2.  **Configure Environment Variables**
+    Create a `.env` file in the root directory and add your API key:
+    ```env
+    REACT_APP_GEMINI_API_KEY=your_api_key_here
+    ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3.  **Install Dependencies**
+    ```bash
+    npm install
+    ```
 
-### `npm run eject`
+4.  **Launch the Application**
+    ```bash
+    npm start
+    ```
+    *The app will automatically open at `http://localhost:3001`.*
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
