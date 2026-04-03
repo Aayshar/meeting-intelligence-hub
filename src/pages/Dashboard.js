@@ -20,6 +20,7 @@ function Dashboard() {
   const [crossMessages, setCrossMessages] = useState([]);
   const [crossInput, setCrossInput] = useState('');
   const [crossLoading, setCrossLoading] = useState(false);
+  
 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem('meetings') || '[]');
@@ -71,12 +72,12 @@ function Dashboard() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-8">
+    <div className="max-w-6xl mx-auto px-6 py-8 text-white">
 
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
-        <p className="text-gray-500 mt-1">Overview of all your meetings and insights</p>
+       <h1 className="text-2xl font-semibold text-white">Dashboard</h1>
+       <p className="text-gray-400 mt-1">Overview of all your meetings and insights</p>
       </div>
 
       {/* Stats */}
@@ -169,7 +170,7 @@ function Dashboard() {
 
       {/* Meetings */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-gray-900">
+        <h2 className="text-lg font-semibold text-white">
           All Meetings {meetings.length > 0 && `(${meetings.length})`}
         </h2>
         <Link to="/upload" className="text-sm text-purple-600 hover:text-purple-700 font-medium">

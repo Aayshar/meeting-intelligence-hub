@@ -10,31 +10,41 @@ function Navbar() {
         <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
           <span className="text-white text-sm font-bold">M</span>
         </div>
-        <span className="text-gray-900 font-semibold text-lg">Meeting Intelligence Hub</span>
+        <span className="text-gray-900 font-semibold text-lg">MeetMind</span>
       </div>
 
       <div className="flex items-center gap-6">
-        <Link
-          to="/"
-          className={`text-sm font-medium transition-colors ${
-            location.pathname === '/'
-              ? 'text-purple-600'
-              : 'text-gray-500 hover:text-gray-900'
-          }`}
-        >
-          Dashboard
-        </Link>
-        <Link
-          to="/upload"
-          className={`text-sm font-medium transition-colors ${
-            location.pathname === '/upload'
-              ? 'text-purple-600'
-              : 'text-gray-500 hover:text-gray-900'
-          }`}
-        >
-          Upload
-        </Link>
-      </div>
+  <Link
+    to="/"
+    className={`text-sm font-medium transition-colors ${
+      location.pathname === '/'
+        ? 'text-purple-400'
+        : 'text-gray-400 hover:text-purple'
+    }`}
+  >
+    Home
+  </Link>
+  <Link
+    to="/dashboard"
+    className={`text-sm font-medium transition-colors ${
+      location.pathname === '/dashboard'
+        ? 'text-purple-400'
+        : 'text-gray-400 hover:text-purple'
+    }`}
+  >
+    Dashboard
+  </Link>
+  <Link
+    to="/upload"
+    className={`text-sm font-medium transition-colors ${
+      location.pathname === '/upload'
+        ? 'text-purple-400'
+        : 'text-gray-400 hover:text-purple'
+    }`}
+  >
+    Upload
+  </Link>
+</div>
 
       <Link
         to="/upload"
