@@ -190,6 +190,6 @@ meet-mind-meeting-intelligence-hub/
 ## Built For
 
 **Cymonic.ai Hackathon 2026**
-Campus Recruitment Technical Challenge — Use Case #5: Operations
+
 
 ---
