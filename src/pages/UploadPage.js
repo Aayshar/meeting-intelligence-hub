@@ -87,18 +87,16 @@ function UploadPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-8">
+    <div className="max-w-3xl mx-auto px-4 md:px-6 py-6 md:py-8">
 
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-white">Upload Meeting</h1>
-        <p className="text-gray-400 mt-1">Upload transcripts or audio/video files for AI analysis</p>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-xl md:text-2xl font-semibold text-white">Upload Meeting</h1>
+        <p className="text-gray-400 mt-1 text-sm">Upload transcripts or audio/video files for AI analysis</p>
       </div>
 
-      {/* Meeting Details */}
-      <div className="bg-gray-800 rounded-xl border border-gray-700 p-6 mb-6">
+      <div className="bg-gray-800 rounded-xl border border-gray-700 p-4 md:p-6 mb-6">
         <h2 className="text-sm font-semibold text-gray-300 mb-4">Meeting Details</h2>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="text-xs text-gray-400 mb-1 block">Project Name</label>
             <input
@@ -121,16 +119,15 @@ function UploadPage() {
         </div>
       </div>
 
-      {/* Drop Zone */}
       <div
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current.click()}
-        className={`border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-all mb-6 ${
+        className={`border-2 border-dashed rounded-xl p-8 md:p-10 text-center cursor-pointer transition-all mb-6 ${
           dragOver
             ? 'border-purple-500 bg-purple-900/20'
-            : 'border-gray-600 bg-gray-800 hover:border-purple-500 hover:bg-gray-750'
+            : 'border-gray-600 bg-gray-800 hover:border-purple-500'
         }`}
       >
         <input
@@ -157,9 +154,8 @@ function UploadPage() {
         </div>
       </div>
 
-      {/* File List */}
       {files.length > 0 && (
-        <div className="bg-gray-800 rounded-xl border border-gray-700 p-6 mb-6">
+        <div className="bg-gray-800 rounded-xl border border-gray-700 p-4 md:p-6 mb-6">
           <h2 className="text-sm font-semibold text-gray-300 mb-4">
             Selected Files ({files.length})
           </h2>
@@ -168,16 +164,14 @@ function UploadPage() {
               <div
                 key={i}
                 className={`flex items-center justify-between p-3 rounded-lg border ${
-                  f.valid
-                    ? 'border-gray-600 bg-gray-700'
-                    : 'border-red-800 bg-red-900/20'
+                  f.valid ? 'border-gray-600 bg-gray-700' : 'border-red-800 bg-red-900/20'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">{f.type === 'Audio/Video' ? '🎵' : '📄'}</span>
-                  <div>
-                    <p className="text-sm font-medium text-white">{f.name}</p>
-                    <div className="flex gap-2 mt-0.5">
+                <div className="flex items-center gap-3 flex-1 min-w-0">
+                  <span className="text-xl shrink-0">{f.type === 'Audio/Video' ? '🎵' : '📄'}</span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-white truncate">{f.name}</p>
+                    <div className="flex gap-2 mt-0.5 flex-wrap">
                       <p className="text-xs text-gray-400">{f.size} · {f.type}</p>
                       {f.content && (
                         <>
@@ -188,14 +182,14 @@ function UploadPage() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 shrink-0 ml-2">
                   {f.valid ? (
                     <span className="text-xs bg-green-900 text-green-400 px-2 py-0.5 rounded-full">
                       ✓ Ready
                     </span>
                   ) : (
                     <span className="text-xs bg-red-900 text-red-400 px-2 py-0.5 rounded-full">
-                      ✗ Unsupported
+                      ✗ No
                     </span>
                   )}
                   <button
@@ -211,7 +205,6 @@ function UploadPage() {
         </div>
       )}
 
-      {/* Upload Button */}
       <button
         onClick={handleUpload}
         disabled={files.length === 0 || uploading}
@@ -227,7 +220,6 @@ function UploadPage() {
           ? 'Select files to upload'
           : `Upload ${files.filter(f => f.valid).length} file(s) for AI Analysis →`}
       </button>
-
     </div>
   );
 }
