@@ -11,8 +11,8 @@ function LandingPage() {
     { icon: '💬', title: 'AI Chatbot', desc: 'Ask anything about your meetings in natural language — get cited answers instantly', bg: 'bg-blue-900' },
     { icon: '📈', title: 'Sentiment Analysis', desc: 'Visual heatmap showing tension, agreement and conflict across the meeting timeline', bg: 'bg-orange-900' },
     { icon: '🗣️', title: 'Participation Fairness', desc: 'Pie chart showing talk-time per speaker — spot who dominated or stayed silent', bg: 'bg-teal-900' },
-    { icon: '📧', title: 'Follow-up Email Writer', desc: 'AI generates personalized follow-up emails for each attendee based on their action items', bg: 'bg-pink-900' },
-    { icon: '💰', title: 'Meeting ROI Calculator', desc: 'See the real cost of your meeting in dollars — shows business value instantly', bg: 'bg-yellow-900' },
+    { icon: '✅', title: 'Action Item Tracker', desc: 'Mark tasks as Done, In Progress or Pending — track completion with a live progress bar', bg: 'bg-pink-900' },
+{ icon: '📝', title: 'Auto Meeting Summary', desc: 'One click generates a TL;DR, key points, outcome and next steps for any meeting', bg: 'bg-yellow-900' },
     { icon: '🔍', title: 'Cross-meeting Search', desc: 'Search and ask questions across all your meetings at once with AI-powered answers', bg: 'bg-indigo-900' },
   ];
 

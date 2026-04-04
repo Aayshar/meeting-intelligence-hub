@@ -123,6 +123,7 @@ function MeetingDetail() {
   const [selectedSegment, setSelectedSegment] = useState(null);
   const [summary, setSummary] = useState(null);
   const [summaryLoading, setSummaryLoading] = useState(false);
+  const [actionStatus, setActionStatus] = useState({});
 
   const savedMeetings = JSON.parse(localStorage.getItem('meetings') || '[]');
   const currentMeeting = savedMeetings.find(m => String(m.id) === String(id));
@@ -460,47 +461,127 @@ function MeetingDetail() {
       )}
 
       {/* Action Items */}
-      {activeTab === 'actions' && (
-        <div className="bg-gray-800 rounded-xl border border-gray-700 p-6">
-          <h2 className="text-base font-semibold text-white mb-4">Action Items</h2>
-          {!analyzed ? (
-            <div className="text-center py-12">
-              <p className="text-4xl mb-3">🤖</p>
-              <p className="text-gray-400 text-sm">Click "Analyze with AI" above to extract action items</p>
-            </div>
-          ) : actionItems.length === 0 ? (
-            <p className="text-gray-400 text-sm">No action items found</p>
-          ) : (
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-gray-700">
-                  <th className="text-left text-xs text-gray-400 font-medium pb-3 pr-4">Person</th>
-                  <th className="text-left text-xs text-gray-400 font-medium pb-3 pr-4">Task</th>
-                  <th className="text-left text-xs text-gray-400 font-medium pb-3">Deadline</th>
-                </tr>
-              </thead>
-              <tbody>
-                {actionItems.map((item, i) => (
-                  <tr key={i} className="border-b border-gray-700 hover:bg-gray-700">
-                    <td className="py-3 pr-4">
-                      <span className="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded-full font-medium">
-                        {item.person}
-                      </span>
-                    </td>
-                    <td className="py-3 pr-4 text-gray-300">{item.task}</td>
-                    <td className="py-3">
-                      <span className="bg-orange-900 text-orange-400 text-xs px-2 py-0.5 rounded-full">
-                        {item.deadline}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+      {/* Action Items */}
+{activeTab === 'actions' && (
+  <div className="bg-gray-800 rounded-xl border border-gray-700 p-6">
+    <div className="flex items-center justify-between mb-4">
+      <h2 className="text-base font-semibold text-white">Action Items</h2>
+      {analyzed && actionItems.length > 0 && (
+        <div className="flex gap-3 text-xs">
+          <span className="bg-green-900 text-green-400 px-2 py-1 rounded-full">
+            ✅ {Object.values(actionStatus).filter(s => s === 'done').length} Done
+          </span>
+          <span className="bg-yellow-900 text-yellow-400 px-2 py-1 rounded-full">
+            🔄 {Object.values(actionStatus).filter(s => s === 'inprogress').length} In Progress
+          </span>
+          <span className="bg-gray-700 text-gray-400 px-2 py-1 rounded-full">
+            ⏳ {actionItems.length - Object.values(actionStatus).filter(s => s === 'done' || s === 'inprogress').length} Pending
+          </span>
         </div>
       )}
+    </div>
 
+    {!analyzed ? (
+      <div className="text-center py-12">
+        <p className="text-4xl mb-3">🤖</p>
+        <p className="text-gray-400 text-sm">Click "Analyze with AI" above to extract action items</p>
+      </div>
+    ) : actionItems.length === 0 ? (
+      <p className="text-gray-400 text-sm">No action items found</p>
+    ) : (
+      <div className="space-y-3">
+        {actionItems.map((item, i) => {
+          const status = actionStatus[i] || 'pending';
+          return (
+            <div
+              key={i}
+              className={`flex items-center justify-between p-4 rounded-xl border transition-all ${
+                status === 'done'
+                  ? 'bg-green-900/20 border-green-800'
+                  : status === 'inprogress'
+                  ? 'bg-yellow-900/20 border-yellow-800'
+                  : 'bg-gray-900 border-gray-700'
+              }`}
+            >
+              <div className="flex items-center gap-3 flex-1">
+                <span className="text-2xl">
+                  {status === 'done' ? '✅' : status === 'inprogress' ? '🔄' : '⏳'}
+                </span>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="bg-purple-900 text-purple-300 text-xs px-2 py-0.5 rounded-full font-medium">
+                      {item.person}
+                    </span>
+                    <span className="bg-orange-900 text-orange-400 text-xs px-2 py-0.5 rounded-full">
+                      {item.deadline}
+                    </span>
+                  </div>
+                  <p className={`text-sm ${status === 'done' ? 'line-through text-gray-500' : 'text-gray-300'}`}>
+                    {item.task}
+                  </p>
+                </div>
+              </div>
+
+              {/* Status Buttons */}
+              <div className="flex gap-2 ml-4">
+                <button
+                  onClick={() => setActionStatus(prev => ({ ...prev, [i]: 'pending' }))}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                    status === 'pending'
+                      ? 'bg-gray-600 text-white'
+                      : 'bg-gray-700 text-gray-400 hover:bg-gray-600'
+                  }`}
+                >
+                  ⏳ Pending
+                </button>
+                <button
+                  onClick={() => setActionStatus(prev => ({ ...prev, [i]: 'inprogress' }))}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                    status === 'inprogress'
+                      ? 'bg-yellow-700 text-yellow-200'
+                      : 'bg-gray-700 text-gray-400 hover:bg-yellow-900'
+                  }`}
+                >
+                  🔄 In Progress
+                </button>
+                <button
+                  onClick={() => setActionStatus(prev => ({ ...prev, [i]: 'done' }))}
+                  className={`text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                    status === 'done'
+                      ? 'bg-green-700 text-green-200'
+                      : 'bg-gray-700 text-gray-400 hover:bg-green-900'
+                  }`}
+                >
+                  ✅ Done
+                </button>
+              </div>
+            </div>
+          );
+        })}
+
+        {/* Progress Bar */}
+        {actionItems.length > 0 && (
+          <div className="mt-4 pt-4 border-t border-gray-700">
+            <div className="flex justify-between text-xs text-gray-400 mb-2">
+              <span>Overall Progress</span>
+              <span>
+                {Math.round((Object.values(actionStatus).filter(s => s === 'done').length / actionItems.length) * 100)}% Complete
+              </span>
+            </div>
+            <div className="w-full bg-gray-700 rounded-full h-2">
+              <div
+                className="bg-green-500 h-2 rounded-full transition-all duration-500"
+                style={{
+                  width: `${Math.round((Object.values(actionStatus).filter(s => s === 'done').length / actionItems.length) * 100)}%`
+                }}
+              ></div>
+            </div>
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+)}
       {/* Decisions */}
       {activeTab === 'decisions' && (
         <div className="bg-gray-800 rounded-xl border border-gray-700 p-6">
