@@ -185,6 +185,11 @@ meet-mind-meeting-intelligence-hub/
 🌐 [meet-mind-meeting-intelligence-hub.vercel.app](https://meet-mind-meeting-intelligence-hub.vercel.app)
 
 ---
+## GitHub Repository
+
+📁 [github.com/Aayshar/meet-mind-meeting-intelligence-hub](https://github.com/Aayshar/meet-mind-meeting-intelligence-hub)
+
+---
 
 
 ## Built For
