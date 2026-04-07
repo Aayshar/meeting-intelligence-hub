@@ -77,7 +77,7 @@ Make sure you have the following installed on your machine:
 ### Step 1 — Clone the Repository
 ```bash
 git clone https://github.com/Aayshar/MeetMind--meeting-intelligence-hub.git
-cd meet-mind-meeting-intelligence-hub
+cd MeetMind--meeting-intelligence-hub
 ```
 
 ### Step 2 — Install Dependencies
