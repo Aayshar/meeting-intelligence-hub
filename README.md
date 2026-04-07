@@ -187,7 +187,8 @@ meet-mind-meeting-intelligence-hub/
 ---
 ## GitHub Repository
 
-📁 [github.com/Aayshar/meet-mind-meeting-intelligence-hub](https://github.com/Aayshar/meet-mind-meeting-intelligence-hub)
+📁 [github.com/Aayshar/MeetMind--meeting-intelligence-hub](https://github.com/Aayshar/MeetMind--meeting-intelligence-hub
+)
 
 ---
 
